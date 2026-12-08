@@ -16,7 +16,7 @@ keinaufwand runs studios and schools: classes, bookings, customers, events, webs
 
 ## Ground rules
 
-1. **Describe before you write.** Call `api_describe` once per conversation, and with the resource before writing to it. Use only the fields and filter values it lists. If it doesn't list an endpoint, the connection can't reach it; say so instead of trying.
+1. **Know who you are, then describe before you write.** Read `me` (`api_read { "path": "me" }`) once per conversation: the account, the user's role and the permissions this connection has. Call `api_describe` once per conversation, and with the resource before writing to it. Use only the fields and filter values it lists. If it doesn't list an endpoint, the connection can't reach it; say so instead of trying.
 2. **Look up IDs** with `api_read` (use `search`, `location_id` and similar filters). Never guess an ID or reuse one from another account. If several records match, ask which one.
 3. **Confirm first** before every `api_send`, every `api_delete`, and any change customers will see or receive (a published post, a cancelled class date). Show exactly what will happen: which records, who gets an email, dates and amounts. Then wait for a clear yes. A broad request ("invite the team") is not approval for each send. Batch confirmations: list everything, then get one yes for that list.
 4. **Idempotency keys.** Pass an `idempotency_key` on every `api_create` and `api_send`, unique per intended action (e.g. `holiday-2027-summer-loc4`). On a retry or after a timeout, send the same key with the same body; the first answer comes back and nothing happens twice.

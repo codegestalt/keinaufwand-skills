@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- Ground rules: read `me` first for the account, the user's role and the connection's permissions.
+
 ## 0.3.1
 
 - Ground rules: `api_send` is there only with a send permission; without it, the user reconnects and ticks it.
