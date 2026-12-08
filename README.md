@@ -5,6 +5,8 @@ Run your [keinaufwand](https://keinaufwand.com) studio or school from an AI assi
 - **the keinaufwand MCP connection** (`https://keinaufwand.com/mcp`), so the assistant can read and change your account through the keinaufwand API, only with the permissions you grant;
 - **skills** that teach the assistant the everyday tasks and the rules for doing them safely.
 
+What an assistant can do in your account, and how you stay in control: [keinaufwand.com/en/ai](https://keinaufwand.com/en/ai) ([Deutsch](https://keinaufwand.com/de/ki)).
+
 > The keinaufwand API and MCP server are in beta.
 
 ## Skills
@@ -143,6 +145,7 @@ Each skill is a plain [Agent Skills](https://agentskills.io) folder: `plugins/ke
 
 ## Help
 
+- keinaufwand with AI assistants: https://keinaufwand.com/en/ai
 - Connecting an assistant: https://keinaufwand.com/en/help/developers/connect-ai-assistant
 - API guide: https://keinaufwand.com/en/help/developers/api
 - API reference: https://keinaufwand.com/api
