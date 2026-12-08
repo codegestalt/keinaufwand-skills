@@ -1,0 +1,20 @@
+{
+  "name": "keinaufwand",
+  "interface": {
+    "displayName": "keinaufwand"
+  },
+  "plugins": [
+    {
+      "name": "keinaufwand",
+      "source": {
+        "source": "local",
+        "path": "./plugins/keinaufwand"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

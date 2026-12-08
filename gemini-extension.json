@@ -1,0 +1,10 @@
+{
+  "name": "keinaufwand",
+  "version": "0.3.1",
+  "description": "Run your keinaufwand studio or school from Gemini CLI: schedules, holidays, bookings, events, customers, website, invoices and staff, through the keinaufwand MCP server.",
+  "mcpServers": {
+    "keinaufwand": {
+      "httpUrl": "https://keinaufwand.com/mcp"
+    }
+  }
+}

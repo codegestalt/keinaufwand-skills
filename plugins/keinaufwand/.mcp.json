@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "keinaufwand": {
+      "type": "http",
+      "url": "https://keinaufwand.com/mcp"
+    }
+  }
+}

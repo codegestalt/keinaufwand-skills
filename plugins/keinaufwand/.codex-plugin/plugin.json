@@ -1,0 +1,36 @@
+{
+  "name": "keinaufwand",
+  "version": "0.3.1",
+  "description": "Run your keinaufwand studio or school from your AI assistant: schedules, holidays, bookings, events, customers, website, invoices and staff, through the keinaufwand MCP server.",
+  "author": {
+    "name": "keinaufwand",
+    "url": "https://keinaufwand.com"
+  },
+  "homepage": "https://keinaufwand.com/en/help/developers/connect-ai-assistant",
+  "repository": "https://github.com/codegestalt/keinaufwand-skills",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://keinaufwand.com/en/privacy",
+  "keywords": [
+    "keinaufwand",
+    "studio",
+    "school",
+    "booking",
+    "schedule",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "keinaufwand",
+    "shortDescription": "Run your studio or school in keinaufwand.",
+    "longDescription": "Set up class schedules, close for holidays, manage bookings and waiting lists, register customers for events, clean up customers, publish blog posts, check invoices and reports, and invite staff. Anything that emails a customer or changes the books is confirmed with you first.",
+    "developerName": "keinaufwand",
+    "category": "Productivity",
+    "capabilities": [
+      "MCP",
+      "Skills"
+    ],
+    "websiteURL": "https://keinaufwand.com",
+    "defaultPrompt": "Show me this week's classes and any open booking requests in keinaufwand."
+  },
+  "mcpServers": "./.mcp.json"
+}

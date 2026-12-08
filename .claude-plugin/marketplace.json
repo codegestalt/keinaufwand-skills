@@ -1,0 +1,16 @@
+{
+  "name": "keinaufwand",
+  "description": "The keinaufwand MCP server and skills for running a studio or school from your AI assistant.",
+  "owner": {
+    "name": "keinaufwand",
+    "url": "https://keinaufwand.com"
+  },
+  "plugins": [
+    {
+      "name": "keinaufwand",
+      "source": "./plugins/keinaufwand",
+      "description": "Run your keinaufwand studio or school from your AI assistant: schedules, holidays, bookings, events, customers, website, invoices and staff, through the keinaufwand MCP server.",
+      "category": "productivity"
+    }
+  ]
+}
