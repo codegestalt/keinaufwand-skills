@@ -66,7 +66,7 @@ Choose `keinaufwand` in `/mcp` and log in. To try a local checkout, use `/plugin
 
 ## ChatGPT
 
-**Settings → Apps & Connectors → Advanced → Developer mode**, then **Create** a connector with the URL `https://keinaufwand.com/mcp` and OAuth authentication, and log in. ChatGPT doesn't load skill folders. Paste the ground rules from `plugins/keinaufwand/skills/keinaufwand/SKILL.md` into a project's instructions, or into a custom GPT, if you want them.
+**Plugins → Add → Add custom MCP server**, name it `keinaufwand`, URL `https://keinaufwand.com/mcp`, authentication OAuth, then **Create as a plugin** and log in. In a chat, type `@keinaufwand` to use it. ChatGPT doesn't load skill folders. Paste the ground rules from `plugins/keinaufwand/skills/keinaufwand/SKILL.md` into a project's instructions, or into a custom GPT, if you want them.
 
 ## Codex
 
