@@ -31,7 +31,7 @@ Files go up to 5 MB; a cover image is a JPEG or PNG. A file param takes `{ "data
 
 ## Other content
 
-- **Blog categories** (`post_categories`): `name`, `slug`, `position`. A post can be in several; sending a post's `post_category_ids` replaces its list. Each website shows a category's posts at `/blog/kategorie/<slug>` (`/blog/category/<slug>` on an English website). Deleting a category keeps its posts.
+- **Blog categories** (`post_categories`): `name`, `slug`, `position`, and its page's search engine title and description as `metadata_attributes` (`custom_title`, `custom_description`). A post can be in several; sending a post's `post_category_ids` replaces its list. Each website shows a category's posts at `/blog/kategorie/<slug>` (`/blog/category/<slug>` on an English website). Deleting a category keeps its posts.
 - **FAQs** (`faqs`): `title`, `body`, `position`.
 - **Page titles and descriptions** (`route_settings`): the title and metadata of a website's pages. Read them first. A create for a page that has settings changes them, and a delete resets them to the defaults.
 - **Redirects** (`redirects`): old path to new. Check existing ones first so you don't create loops.
