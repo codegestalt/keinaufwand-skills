@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+
+- Website: posts take a cover image (`image`) and images and PDFs in their text (`rich_text_attachments`), in base64 or through an upload link (`uploads`) sent with curl.
+
 ## 0.3.3
 
 - The plugin also comes in OpenAI's portable format (`plugin.json`, `mcp.json`, `assets/logo.png`) for the ChatGPT plugin directory.
