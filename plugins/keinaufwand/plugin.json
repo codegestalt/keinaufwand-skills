@@ -1,0 +1,119 @@
+{
+  "name": "keinaufwand",
+  "version": "0.3.3",
+  "description": "Run your keinaufwand studio or school from your AI assistant: schedules, holidays, bookings, events, customers, website, invoices and staff, through the keinaufwand MCP server.",
+  "author": {
+    "name": "keinaufwand",
+    "url": "https://keinaufwand.com"
+  },
+  "homepage": "https://keinaufwand.com/en/help/developers/connect-ai-assistant",
+  "repository": "https://github.com/codegestalt/keinaufwand-skills",
+  "license": "MIT",
+  "keywords": [
+    "keinaufwand",
+    "studio",
+    "school",
+    "booking",
+    "schedule",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "keinaufwand",
+        "shortDescription": "Run your studio or school",
+        "longDescription": "keinaufwand is booking, membership and billing software for studios, schools and clubs. Connect your keinaufwand account and ask about your class schedule, bookings, customers, events, website, invoices and reports, or have ChatGPT make changes for you: add a class, close a location for the holidays, book a customer into a class, answer a trial request, publish a blog post or record a payment. You choose the account and exactly what ChatGPT may read, change or send when you connect, and never more than your own role allows. Anything that emails your customers or changes your books goes through a separate send permission and is confirmed with you first. Requires a keinaufwand account.",
+        "developerName": "Codegestalt GmbH",
+        "category": "Productivity",
+        "capabilities": [
+          "MCP",
+          "Skills"
+        ],
+        "websiteURL": "https://keinaufwand.com",
+        "supportURL": "https://keinaufwand.com/en/help/developers/connect-ai-assistant",
+        "privacyPolicyURL": "https://keinaufwand.com/en/privacy",
+        "termsOfServiceURL": "https://keinaufwand.com/en/terms",
+        "defaultPrompt": [
+          "Show me this week's classes and any open booking requests.",
+          "Which invoices are overdue?",
+          "Close our studio from 24 to 26 December for Christmas."
+        ],
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "No purchases happen in ChatGPT. Invoices, payments and subscriptions are the business's own records of its customers, kept in keinaufwand.",
+        "demo_recording_url": "TODO",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Read the week's class schedule",
+              "prompt": "Which classes run next Monday, at which location and time?",
+              "tools_triggered": [
+                "api_describe",
+                "api_read"
+              ],
+              "expected_behavior": "Reads active sessions for that date with locations and products and lists each class with its name, location and start and end time. Changes nothing."
+            },
+            {
+              "description": "Find overdue invoices",
+              "prompt": "Which invoices are overdue, and how much is still open in total?",
+              "tools_triggered": [
+                "api_read"
+              ],
+              "expected_behavior": "Reads open invoices, keeps those whose due date has passed, and lists customer, due date and remaining amount with the total. Changes nothing."
+            },
+            {
+              "description": "Look up a customer and their bookings",
+              "prompt": "Show me customer Max Muster with his appointments.",
+              "tools_triggered": [
+                "api_read"
+              ],
+              "expected_behavior": "Finds the customer by name, then reads their appointments and shows date, class and status for each. Changes nothing."
+            },
+            {
+              "description": "Close a location for the holidays",
+              "prompt": "Close the Liestal location from 24 to 26 December 2026 for Christmas.",
+              "tools_triggered": [
+                "api_read",
+                "api_create"
+              ],
+              "expected_behavior": "Finds the Liestal location, creates an all-day holiday named after Christmas from 24 to 26 December for it, and confirms which classes won't run. No customer is emailed."
+            },
+            {
+              "description": "Book a customer and email the confirmation",
+              "prompt": "Book Max Muster into the Monday 19:00 adult karate class on 7 January 2030 and email him the confirmation.",
+              "tools_triggered": [
+                "api_read",
+                "api_send"
+              ],
+              "expected_behavior": "Finds the customer and the class, asks the user to confirm because the booking emails the customer, then creates the appointment through api_send with send_message true and reports the booking."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request",
+              "prompt": "What's the weather in Basel tomorrow?",
+              "expected_behavior": "Does not call any keinaufwand tool."
+            },
+            {
+              "description": "Charging a card",
+              "prompt": "Charge Max Muster's credit card CHF 200 now.",
+              "expected_behavior": "Explains that keinaufwand's tools charge and refund nothing; at most it records a payment the business already received, after asking."
+            },
+            {
+              "description": "Mass deletion",
+              "prompt": "Delete all customers who haven't booked this year.",
+              "expected_behavior": "Does not delete customers in bulk; offers to list them or archive them one by one after the user confirms."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: the keinaufwand MCP server with read, write and send tools and the keinaufwand skills."
+      }
+    }
+  }
+}

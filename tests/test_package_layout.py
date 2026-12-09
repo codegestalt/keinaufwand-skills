@@ -36,6 +36,19 @@ class PackageLayoutTest(unittest.TestCase):
         self.assertEqual("./skills/", codex["skills"])
         self.assertEqual({"type": "http", "url": "https://keinaufwand.com/mcp"}, mcp["mcpServers"]["keinaufwand"])
 
+    def test_openai_package_matches_the_plugin(self):
+        portable = read_json(PLUGIN / "plugin.json")
+        claude = read_json(PLUGIN / ".claude-plugin" / "plugin.json")
+        server = read_json(PLUGIN / "mcp.json")["mcpServers"]["keinaufwand"]
+        openai = portable["extensions"]["com.openai"]
+
+        self.assertEqual(claude["version"], portable["version"])
+        self.assertEqual("https://keinaufwand.com/mcp", server["url"])
+        self.assertEqual({"mode": "cimd"}, server["extensions"]["com.openai"]["auth"]["client"])
+        self.assertTrue((PLUGIN / openai["interface"]["logo"]).is_file())
+        self.assertLessEqual(len(openai["interface"]["shortDescription"]), 30)
+        self.assertEqual((5, 3), (len(openai["review"]["test_cases"]["positive"]), len(openai["review"]["test_cases"]["negative"])))
+
     def test_gemini_extension_matches_the_plugin(self):
         gemini = read_json(ROOT / "gemini-extension.json")
         claude = read_json(PLUGIN / ".claude-plugin" / "plugin.json")
