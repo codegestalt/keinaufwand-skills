@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1
+
+- Website: blog categories (`post_categories`), and a post's `post_category_ids`.
+
 ## 0.4.0
 
 - Website: posts take a cover image (`image`) and images and PDFs in their text (`rich_text_attachments`), in base64 or through an upload link (`uploads`) sent with curl.

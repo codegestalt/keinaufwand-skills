@@ -1,6 +1,6 @@
 ---
 name: keinaufwand-website
-description: Publish or edit blog posts and change website content in keinaufwand. Covers posts, FAQs, page titles and descriptions (SEO), redirects, team pages and the people shown on them. Use when the user wants to write, publish, schedule, hide or fix a blog post, update FAQs, change a page's title or meta description, add a redirect, or update the team page.
+description: Publish or edit blog posts and change website content in keinaufwand. Covers posts and their categories, FAQs, page titles and descriptions (SEO), redirects, team pages and the people shown on them. Use when the user wants to write, publish, schedule, hide or fix a blog post, sort posts into categories, update FAQs, change a page's title or meta description, add a redirect, or update the team page.
 ---
 
 # Website
@@ -12,7 +12,7 @@ Changes go live right away. Treat publishing, unpublishing and deleting as custo
 ## Blog posts (`posts`)
 
 1. Draft the post in the account's language and with its form of address (`settings.term_of_address`: `formal` for Sie, `informal` for Du). Show the title and text to the user.
-2. `api_create posts` with `title`, `body` as HTML (`p`, `h2`, `h3`, `strong`, `em`, `a`, lists and `blockquote`), `published: false` first, and optionally `slug`, `location_ids`, `product_ids`. Idempotency key: `post-<slug>`.
+2. `api_create posts` with `title`, `body` as HTML (`p`, `h2`, `h3`, `strong`, `em`, `a`, lists and `blockquote`), `published: false` first, and optionally `slug`, `location_ids`, `product_ids` and `post_category_ids` (the account's categories, `api_read post_categories`). Idempotency key: `post-<slug>`.
 3. Give the user the post to review. A draft isn't on the website yet; it's under Blog in the admin panel. Once published it lives at `/blog/<slug>` on the website's domain (`api_read websites`).
 4. Publish on their yes: `api_update posts/<id> { "published": true }`. `published_at` is the date shown: it's the creation time unless set, so set it to now when publishing an older draft, or to back- or future-date it. Hide with `published: false`.
 5. Edit with `api_update` and only the changed fields.
@@ -31,6 +31,7 @@ Files go up to 5 MB; a cover image is a JPEG or PNG. A file param takes `{ "data
 
 ## Other content
 
+- **Blog categories** (`post_categories`): `name`, `slug`, `position`, and its page's search engine title and description as `metadata_attributes` (`custom_title`, `custom_description`). A post can be in several; sending a post's `post_category_ids` replaces its list. Each website shows a category's posts at `/blog/kategorie/<slug>` (`/blog/category/<slug>` on an English website). Deleting a category keeps its posts.
 - **FAQs** (`faqs`): `title`, `body`, `position`.
 - **Page titles and descriptions** (`route_settings`): the title and metadata of a website's pages. Read them first. A create for a page that has settings changes them, and a delete resets them to the defaults.
 - **Redirects** (`redirects`): old path to new. Check existing ones first so you don't create loops.
