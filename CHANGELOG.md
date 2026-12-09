@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3
+
+- The plugin also comes in OpenAI's portable format (`plugin.json`, `mcp.json`, `assets/logo.png`) for the ChatGPT plugin directory.
+
 ## 0.3.2
 
 - Ground rules: read `me` first for the account, the user's role and the connection's permissions.

@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "keinaufwand": {
+      "type": "http",
+      "url": "https://keinaufwand.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://keinaufwand.com/oauth/authorize",
+            "tokenUrl": "https://keinaufwand.com/oauth/token",
+            "client": { "mode": "cimd" },
+            "resource": "https://keinaufwand.com/mcp"
+          }
+        }
+      }
+    }
+  }
+}
