@@ -31,7 +31,7 @@ Registering is a send. It always notifies the account owner and invoices a paid 
 
 ## Waiting list
 
-People can wait for an event's next listing (a beginner course, say): the event's `waitlist_active` turns it on, and its website page and website forms then let visitors join. `waitlist_count` says how many wait; `api_read waitlist_entries { "event_detail_id": … }` lists them.
+People can wait for an event's next listing (a beginner course, say): the event's `waitlist_active` turns it on, and its website page and website forms then let visitors join. `api_read waitlist_entries { "event_detail_id": … }` lists who waits (`meta.pagination.count` is how many).
 
 Once a listing takes registrations, notify them. That's a send:
 

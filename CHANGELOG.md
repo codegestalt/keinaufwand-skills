@@ -2,7 +2,7 @@
 
 ## 0.4.4
 
-- Events: an event's waiting list (`waitlist_active`, `waitlist_count`), and notifying it once a listing takes registrations (`api_send` POST `waitlist_entries/notify`).
+- Events: an event's waiting list (`waitlist_active`), and notifying it once a listing takes registrations (`api_send` POST `waitlist_entries/notify`).
 - Bookings: waiting list entries name an offer (`offer_id`) or an event (`event_detail_id`), and are added and listed by either.
 
 ## 0.4.1
