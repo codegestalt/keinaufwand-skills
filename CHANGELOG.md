@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2
+
+- Events: an event (`event_details`) takes its cover image as `image`, in base64 or through an upload link, as posts do.
+
 ## 0.4.1
 
 - Website: blog categories (`post_categories`), and a post's `post_category_ids`.

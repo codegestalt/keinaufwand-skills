@@ -7,7 +7,7 @@ description: Publish or edit blog posts and change website content in keinaufwan
 
 Follow the `keinaufwand` skill's ground rules: call `api_describe` with the resource before writing, look IDs up with `api_read`, confirm before any `api_send` or `api_delete`, pass an `idempotency_key` on every `api_create` and `api_send`, and write customer-facing text in the account's language (German by default).
 
-Changes go live right away. Treat publishing, unpublishing and deleting as customer-visible: show the final text and get a yes first. A post's cover image and the images and PDFs in its text can be uploaded (see below); other pages' images and documents are uploaded in the admin panel.
+Changes go live right away. Treat publishing, unpublishing and deleting as customer-visible: show the final text and get a yes first. A post's cover image and the images and PDFs in its text can be uploaded (see below), as can an event's cover image (`keinaufwand-events`); other pages' images and documents are uploaded in the admin panel.
 
 ## Blog posts (`posts`)
 
