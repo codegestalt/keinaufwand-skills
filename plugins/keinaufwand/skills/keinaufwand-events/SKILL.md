@@ -18,7 +18,7 @@ An event (`event_details`) is the description; each run of it is an event listin
 
 ## Cover image
 
-`image` on `api_create event_details` or `api_update event_details/<id>`: a JPEG or PNG of up to 5 MB, as `{ "data": "<base64>", "filename": "cover.jpg" }` for a few kilobytes, or `{ "upload_id": "…" }` for a larger file sent through an upload link (`keinaufwand-website`, "Images and files in posts"). `"image": null` removes it. `image_url` shows its sizes a few seconds later.
+`image` on `api_create event_details` or `api_update event_details/<id>`: a JPEG or PNG of up to 5 MB, as `{ "data": "<base64>", "filename": "cover.jpg" }` for a few kilobytes, or `{ "upload_id": "…" }` for a larger file sent through an upload link (`keinaufwand-website`, "Images and files"). `"image": null` removes it. `image_url` shows its sizes a few seconds later.
 
 ## Who is registered
 
