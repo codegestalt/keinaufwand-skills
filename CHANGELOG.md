@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.3
+
+- Website: offer and location pages take their cover image (`image`), and websites their banner images, favicon and logo, in base64 or through an upload link.
+
 ## 0.4.2
 
 - Events: an event (`event_details`) takes its cover image as `image`, in base64 or through an upload link, as posts do.
