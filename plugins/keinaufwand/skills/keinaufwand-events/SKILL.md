@@ -1,6 +1,6 @@
 ---
 name: keinaufwand-events
-description: Create keinaufwand event listings (workshops, camps, seminars, courses with dates) and register customers for them (Anmeldung). Use when the user wants to add or change an event or its dates and price, open or close registration, cancel an event, list who is registered, register a customer, or decline a registration.
+description: Create keinaufwand event listings (workshops, camps, seminars, courses with dates), register customers for them (Anmeldung) and run an event's waiting list (Warteliste). Use when the user wants to add or change an event or its dates and price, open or close registration, cancel an event, list who is registered, register a customer, decline a registration, or turn on or notify an event's waiting list.
 ---
 
 # Events and registrations
@@ -28,6 +28,15 @@ Registering is a send. It always notifies the account owner and invoices a paid 
 2. Check the event's questions. Required questions need answers in `custom_form_values_attributes: [{ "custom_form_input_id": …, "value": "…" }]`. A customer without a billing address needs `address_attributes`.
 3. Show the user: customer, listing, price and `collection_method` (one of the account's payment methods except card; the first when left out), and whether the customer gets the email. Wait for a yes.
 4. `api_send` POST `enrollments` with `event_id`, `customer_id`, the above, and an `idempotency_key` such as `enroll-<event>-<customer>`.
+
+## Waiting list
+
+People can wait for an event's next listing (a beginner course, say): the event's `waitlist_active` turns it on, and its website page and website forms then let visitors join. `waitlist_count` says how many wait; `api_read waitlist_entries { "event_detail_id": … }` lists them.
+
+Once a listing takes registrations, notify them. That's a send:
+
+1. Show the user the event, its open listings and how many wait, and wait for a yes. Everyone who signed up before the newest open listing gets one email (the account's Anmeldung offen template) and comes off the list; those already registered come off without an email.
+2. `api_send` POST `waitlist_entries/notify` with `event_detail_id` and an `idempotency_key` such as `notify-<event>-<listing>`. It answers how many were emailed (`notified`), and `409` while no listing takes registrations.
 
 ## Decline a registration
 

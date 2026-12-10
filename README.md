@@ -17,7 +17,7 @@ What an assistant can do in your account, and how you stay in control: [keinaufw
 | `keinaufwand-schedule` | Set up or change the weekly class schedule |
 | `keinaufwand-closures` | Close for holidays, cancel a class date, staff absences |
 | `keinaufwand-bookings` | Appointments, trial requests, confirmations, waiting lists |
-| `keinaufwand-events` | Event listings and registering customers |
+| `keinaufwand-events` | Event listings, registering customers, events' waiting lists |
 | `keinaufwand-customers` | Import, find, clean up and archive customers and leads |
 | `keinaufwand-website` | Blog posts, FAQs, page titles, redirects, team page |
 | `keinaufwand-billing` | Open invoices, payments, subscriptions, reports |
