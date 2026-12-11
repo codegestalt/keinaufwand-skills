@@ -29,7 +29,8 @@ An appointment (`appointments`) is a `booking` or a `trial` (a first appointment
 
 ## Waiting lists
 
-- `api_read waitlist_entries` to list them.
-- Add: `api_create waitlist_entries { "customer_id": …, "offer_id": … }` (or `location_id` + `product_id`). No message is sent; a customer already waiting gets `200` with their entry.
+- `api_read waitlist_entries` to list them; `offer_id` or `event_detail_id` narrows them to one offer's or one event's list.
+- Add: `api_create waitlist_entries { "customer_id": …, "offer_id": … }` (or `location_id` + `product_id`, or `event_detail_id` for an event's next listing, while the event's `waitlist_active` is on). No message is sent; a customer already waiting gets `200` with their entry.
 - Remove: `api_delete waitlist_entries/<id>` after confirming. No message is sent either.
 - When a place frees up, book the first waiting customer (above) and then remove their entry.
+- An event's waiting list is told when registration opens: see `keinaufwand-events`.
