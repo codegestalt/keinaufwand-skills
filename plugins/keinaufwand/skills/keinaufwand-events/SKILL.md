@@ -16,6 +16,10 @@ An event (`event_details`) is the description; each run of it is an event listin
 3. Change parts with `api_update events/<id>`: keep a part by sending its `id`, remove one with `"_destroy": true`.
 4. Cancel with `"canceled": true`. That sends nothing, so ask whether registered customers should be told. Delete (`api_delete`) only listings without registrations.
 
+## Cover image
+
+`image` on `api_create event_details` or `api_update event_details/<id>`: a JPEG or PNG of up to 5 MB, as `{ "data": "<base64>", "filename": "cover.jpg" }` for a few kilobytes, or `{ "upload_id": "…" }` for a larger file sent through an upload link (`keinaufwand-website`, "Images and files"). `"image": null` removes it. `image_url` shows its sizes a few seconds later.
+
 ## Who is registered
 
 `api_read enrollments { "event_id": …, "limit": 100 }`; `status` is `open`, `confirmed` or `declined`.

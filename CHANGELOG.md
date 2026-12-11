@@ -5,6 +5,14 @@
 - Events: an event's waiting list (`waitlist_active`), and notifying it once a listing takes registrations (`api_send` POST `waitlist_entries/notify`).
 - Bookings: waiting list entries name an offer (`offer_id`) or an event (`event_detail_id`), and are added and listed by either.
 
+## 0.4.3
+
+- Website: offer and location pages take their cover image (`image`), and websites their banner images, favicon and logo, in base64 or through an upload link.
+
+## 0.4.2
+
+- Events: an event (`event_details`) takes its cover image as `image`, in base64 or through an upload link, as posts do.
+
 ## 0.4.1
 
 - Website: blog categories (`post_categories`), and a post's `post_category_ids`.
