@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.5
+
+- ChatGPT package: the demo video, and test cases that match the review studio.
+
 ## 0.4.4
 
 - Events: an event's waiting list (`waitlist_active`), and notifying it once a listing takes registrations (`api_send` POST `waitlist_entries/notify`).

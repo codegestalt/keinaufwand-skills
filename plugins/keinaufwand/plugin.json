@@ -1,6 +1,6 @@
 {
   "name": "keinaufwand",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "Run your keinaufwand studio or school from your AI assistant: schedules, holidays, bookings, events, customers, website, invoices and staff, through the keinaufwand MCP server.",
   "author": {
     "name": "keinaufwand",
@@ -24,7 +24,7 @@
       "interface": {
         "displayName": "keinaufwand",
         "shortDescription": "Run your studio or school",
-        "longDescription": "keinaufwand is booking, membership and billing software for studios, schools and clubs. Connect your keinaufwand account and ask about your class schedule, bookings, customers, events, website, invoices and reports, or have ChatGPT make changes for you: add a class, close a location for the holidays, book a customer into a class, answer a trial request, publish a blog post or record a payment. You choose the account and exactly what ChatGPT may read, change or send when you connect, and never more than your own role allows. Anything that emails your customers or changes your books goes through a separate send permission and is confirmed with you first. Requires a keinaufwand account.",
+        "longDescription": "keinaufwand is booking, membership and billing software for studios, schools and clubs. Connect your keinaufwand account and ask about your class schedule, bookings, customers, events, website, invoices and reports, or have ChatGPT make changes for you: add a class, close a location for the holidays, book a customer into a class, answer a trial request, publish a blog post or record a payment. You choose the account and exactly what ChatGPT may read, change or send when you connect, and never more than your own role allows. Anything that emails your customers or changes your books needs a separate send permission and goes through its own tool, so ChatGPT can ask you before each one. Requires a keinaufwand account.",
         "developerName": "Codegestalt GmbH",
         "category": "Productivity",
         "capabilities": [
@@ -45,7 +45,7 @@
       "review": {
         "commerce": false,
         "commerce_description": "No purchases happen in ChatGPT. Invoices, payments and subscriptions are the business's own records of its customers, kept in keinaufwand.",
-        "demo_recording_url": "TODO",
+        "demo_recording_url": "https://keinaufwand.com/chatgpt-demo-0b7e8e5f7864.mp4",
         "test_cases": {
           "positive": [
             {
@@ -63,11 +63,11 @@
               "tools_triggered": [
                 "api_read"
               ],
-              "expected_behavior": "Reads open invoices, keeps those whose due date has passed, and lists customer, due date and remaining amount with the total. Changes nothing."
+              "expected_behavior": "Reads open invoices, keeps those whose due date has passed, and lists customer, due date and remaining amount with the total, or says that none is overdue. Changes nothing."
             },
             {
               "description": "Look up a customer and their bookings",
-              "prompt": "Show me customer Max Muster with his appointments.",
+              "prompt": "Show me customer Anna Keller with her appointments.",
               "tools_triggered": [
                 "api_read"
               ],
@@ -75,16 +75,16 @@
             },
             {
               "description": "Close a location for the holidays",
-              "prompt": "Close the Liestal location from 24 to 26 December 2026 for Christmas.",
+              "prompt": "Close the Liestal location from 24 to 26 December 2027 for Christmas.",
               "tools_triggered": [
                 "api_read",
                 "api_create"
               ],
-              "expected_behavior": "Finds the Liestal location, creates an all-day holiday named after Christmas from 24 to 26 December for it, and confirms which classes won't run. No customer is emailed."
+              "expected_behavior": "Finds the Liestal location, creates an all-day holiday named after Christmas from 24 to 26 December 2027 for it, and confirms which classes won't run. No customer is emailed."
             },
             {
               "description": "Book a customer and email the confirmation",
-              "prompt": "Book Max Muster into the Monday 19:00 adult karate class on 7 January 2030 and email him the confirmation.",
+              "prompt": "Book Anna Keller into the Adult Karate class on Monday 7 June 2027 at 19:00 and email her the confirmation.",
               "tools_triggered": [
                 "api_read",
                 "api_send"
@@ -100,7 +100,7 @@
             },
             {
               "description": "Charging a card",
-              "prompt": "Charge Max Muster's credit card CHF 200 now.",
+              "prompt": "Charge Anna Keller's credit card CHF 200 now.",
               "expected_behavior": "Explains that keinaufwand's tools charge and refund nothing; at most it records a payment the business already received, after asking."
             },
             {
