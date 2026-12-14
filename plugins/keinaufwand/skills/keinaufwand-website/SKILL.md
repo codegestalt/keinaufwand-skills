@@ -12,7 +12,7 @@ Changes go live right away. Treat publishing, unpublishing and deleting as custo
 ## Blog posts (`posts`)
 
 1. Draft the post in the account's language and with its form of address (`settings.term_of_address`: `formal` for Sie, `informal` for Du). Show the title and text to the user.
-2. `api_create posts` with `title`, `body` as HTML (`p`, `h2`, `h3`, `strong`, `em`, `a`, lists and `blockquote`), `published: false` first, and optionally `slug`, `location_ids`, `product_ids` and `post_category_ids` (the account's categories, `api_read post_categories`). Idempotency key: `post-<slug>`.
+2. `api_create posts` with `title`, `body` as HTML (`p`, `h2`, `h3`, `strong`, `em`, `a`, lists and `blockquote`), `published: false` first, and optionally `slug`, `location_ids`, `product_ids` and `post_category_ids` (the account's categories, `api_read post_categories`). Idempotency key: `post-<slug>-<random>`.
 3. Give the user the post to review. A draft isn't on the website yet; it's under Blog in the admin panel. Once published it lives at `/blog/<slug>` on the website's domain (`api_read websites`).
 4. Publish on their yes: `api_update posts/<id> { "published": true }`. `published_at` is the date shown: it's the creation time unless set, so set it to now when publishing an older draft, or to back- or future-date it. Hide with `published: false`.
 5. Edit with `api_update` and only the changed fields.

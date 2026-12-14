@@ -19,7 +19,7 @@ A class (`sessions`) is a product (`products`, a `grouped` one) held at a locati
 
 1. Find the location and the product: `api_read locations { "status": "active" }`, `api_read products`, keeping those with `product_type` `grouped`. A class needs a `grouped` product; if it's missing, create it with `api_create products` after the user confirms its name and group (`product_group_id` or `product_group_attributes: { name }`).
 2. Turn the user's timetable into a list of classes and show it as a table: weekday, start–end, location, product, first date, interval, seats. Ask about anything missing. `start_date` is required. A recurring class runs from the first `day_id` weekday on or after `start_date`, so use the date the user names or today for "from now".
-3. Create one class per row with `api_create sessions`: `location_id`, `product_id`, `type`, `day_id`, `start_time`, `end_time` (`HH:MM`), `start_date`, and the optional fields the user gave. Use one idempotency key per row, e.g. `session-<location>-<product>-<day>-<start>`.
+3. Create one class per row with `api_create sessions`: `location_id`, `product_id`, `type`, `day_id`, `start_time`, `end_time` (`HH:MM`), `start_date`, and the optional fields the user gave. Use one idempotency key per row, e.g. `session-<location>-<product>-<day>-<start>-<random>`.
 4. Read the list back and confirm it matches.
 
 ## Change or end classes

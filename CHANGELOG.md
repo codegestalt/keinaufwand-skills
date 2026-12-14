@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.6
+
+- Idempotency keys: a new one with a random part for every action, the same one only for retries; what `replayed: true` and `422 IDEMPOTENCY_KEY_REUSED` mean.
+
 ## 0.4.5
 
 - ChatGPT package: the demo video, and test cases that match the review studio.
