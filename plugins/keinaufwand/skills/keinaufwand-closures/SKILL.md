@@ -12,7 +12,7 @@ Follow the `keinaufwand` skill's ground rules: call `api_describe` with the reso
 1. `api_read locations` to pick the location(s); a closure for "the studio" may mean every active location, so ask.
 2. Check existing holidays to avoid duplicates: `api_read holidays { "location_id": …, "from": "<start>", "to": "<end>" }`.
 3. Show the plan: name, dates, locations, and the classes that won't run (`api_read sessions { "location_id": …, "date": { "from": …, "to": … } }`). Ask whether any class should keep running; those go into `session_ids`.
-4. `api_create holidays` per location: `location_id`, `name` (in the account's language, e.g. "Sommerferien"), `all_day: true`, `starts_at` and `ends_at` as dates, optional `session_ids`. Idempotency key: `holiday-<location>-<start>-<end>`.
+4. `api_create holidays` per location: `location_id`, `name` (in the account's language, e.g. "Sommerferien"), `all_day: true`, `starts_at` and `ends_at` as dates, optional `session_ids`. Idempotency key: `holiday-<location>-<start>-<end>-<random>`.
 5. Holidays send no messages. Appointments already booked in that period stay; list them (`api_read appointments { "from": …, "to": … }`) and ask whether to decline them (see `keinaufwand-bookings`).
 
 ## Cancel one class date

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.6
+
+- Ground rules: a new idempotency key, with a random part, for every action the user asks for; the same key only to retry a call whose answer didn't arrive. `replayed: true` means the call did nothing new, and `422 IDEMPOTENCY_KEY_REUSED` that nothing was done.
+- Closures, website, schedule, events and staff: the example keys have a random part.
+
 ## 0.4.5
 
 - ChatGPT package: the demo video, and test cases that match the review studio.

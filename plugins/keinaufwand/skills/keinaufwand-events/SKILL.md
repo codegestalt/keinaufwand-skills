@@ -31,7 +31,7 @@ Registering is a send. It always notifies the account owner and invoices a paid 
 1. Find the customer and listing. Listings closed for registration still take them here.
 2. Check the event's questions. Required questions need answers in `custom_form_values_attributes: [{ "custom_form_input_id": …, "value": "…" }]`. A customer without a billing address needs `address_attributes`.
 3. Show the user: customer, listing, price and `collection_method` (one of the account's payment methods except card; the first when left out), and whether the customer gets the email. Wait for a yes.
-4. `api_send` POST `enrollments` with `event_id`, `customer_id`, the above, and an `idempotency_key` such as `enroll-<event>-<customer>`.
+4. `api_send` POST `enrollments` with `event_id`, `customer_id`, the above, and an `idempotency_key` such as `enroll-<event>-<customer>-<random>`.
 
 ## Waiting list
 
@@ -40,7 +40,7 @@ People can wait for an event's next listing: the event's `waitlist_active` turns
 Once a listing takes registrations, notify them. That's a send:
 
 1. Show the user the event, its open listings and how many wait, and wait for a yes. Everyone who signed up before the newest open listing gets one email (the account's Anmeldung offen template) and comes off the list; those already registered come off without an email.
-2. `api_send` POST `waitlist_entries/notify` with `event_detail_id` and an `idempotency_key` such as `notify-<event>-<listing>`. It answers how many were emailed (`notified`), and `409` while no listing takes registrations.
+2. `api_send` POST `waitlist_entries/notify` with `event_detail_id` and an `idempotency_key` such as `notify-<event>-<listing>-<random>`. It answers how many were emailed (`notified`), and `409` while no listing takes registrations.
 
 ## Decline a registration
 

@@ -20,7 +20,7 @@ Adding a person always emails them an invitation to sign in, so it's a send. It 
 1. Collect `name`, `email`, `role` (`staff` by default; `office` sees all bookings and customers, `admin` everything), `bookable`, and `offers` (`[{ "location_id": …, "product_id": … }]`; leave out `location_id` for online offers).
 2. Check they aren't there already (`api_read resources`, compare emails).
 3. Show the user the name, email, role and offers, and say an invitation email goes to that address. Wait for a yes.
-4. `api_send` POST `resources` with `idempotency_key` `invite-<email>`.
+4. `api_send` POST `resources` with `idempotency_key` `invite-<email>-<random>`.
 
 ## Change
 
