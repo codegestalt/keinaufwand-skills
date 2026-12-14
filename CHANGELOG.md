@@ -3,6 +3,7 @@
 ## 0.4.6
 
 - Idempotency keys: a new one with a random part for every action, the same one only for retries; what `replayed: true` and `422 IDEMPOTENCY_KEY_REUSED` mean.
+- ChatGPT package: the mass deletion test case also covers a studio where every customer has booked.
 
 ## 0.4.5
 
