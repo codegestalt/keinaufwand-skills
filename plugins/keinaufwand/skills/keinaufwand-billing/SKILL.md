@@ -19,6 +19,7 @@ Reading needs `billing:read` (`reports:read` for reports) and an office or admin
 
 - `api_read reports/trials { "month": "2027-03" }`: trial requests by day, offer, location, class and channel, and how many converted.
 - `api_read reports/deferred_invoices { "year": "2027" }` and `reports/revenue_reductions`: paged `data.rows` and the year's `data.totals` per currency.
+- `api_read reports/product_revenues { "year": "2027" }`: what each offer, event and the fees brought in, net after discounts and without tax, with the part up to the year's end (`this_period_total`); all `data.rows` at once (`type`, `id`, `name`, `group_name`) and the year's `data.totals`. Use it for which offer earns the most.
 
 ## Changes (sends; confirm each)
 
