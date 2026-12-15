@@ -1,13 +1,13 @@
 ---
 name: keinaufwand-events
-description: Create keinaufwand event listings (workshops, camps, seminars, courses with dates), register customers for them (Anmeldung) and run an event's waiting list (Warteliste). Use when the user wants to add or change an event or its dates and price, open or close registration, cancel an event, list who is registered, register a customer, decline a registration, or turn on or notify an event's waiting list.
+description: Create keinaufwand event listings (workshops, camps, seminars, courses with dates), register customers for them (Anmeldung) and run an event's waiting list (Warteliste). Use when the user wants to add or change an event or its dates and price, open or close registration, cancel or delete an event, list who is registered, register a customer, decline a registration, or turn on or notify an event's waiting list.
 ---
 
 # Events and registrations
 
 Follow the `keinaufwand` skill's ground rules: call `api_describe` with the resource before writing, look IDs up with `api_read`, confirm before any `api_send` or `api_delete`, pass an `idempotency_key` on every `api_create` and `api_send`, and write customer-facing text in the account's language (German by default).
 
-An event (`event_details`) is the description; each run of it is an event listing (`events`) with its parts (`event_parts_attributes`: `title`, `starts_at`, `ends_at`), price, address and registration settings. Registrations are `enrollments`. Event details aren't deleted.
+An event (`event_details`) is the description; each run of it is an event listing (`events`) with its parts (`event_parts_attributes`: `title`, `starts_at`, `ends_at`), price, address and registration settings. Registrations are `enrollments`.
 
 ## Create or change a listing
 
@@ -19,6 +19,10 @@ An event (`event_details`) is the description; each run of it is an event listin
 ## Cover image
 
 `image` on `api_create event_details` or `api_update event_details/<id>`: a JPEG or PNG of up to 5 MB, as `{ "data": "<base64>", "filename": "cover.jpg" }` for a few kilobytes, or `{ "upload_id": "…" }` for a larger file sent through an upload link (`keinaufwand-website`, "Images and files"). `"image": null` removes it. `image_url` shows its sizes a few seconds later.
+
+## Delete an event
+
+`api_delete event_details/<id>` deletes the event with its listings, prices and waiting list, and takes its page off the website. An event with a listing that has registrations, or a price on an invoice, stays (`409`). Confirm first: name the event and how many people wait for it (`api_read waitlist_entries { "event_detail_id": … }`); they aren't told.
 
 ## Who is registered
 
