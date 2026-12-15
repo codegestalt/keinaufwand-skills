@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.8
+
+- Events: delete an event (`event_details`) with its listings, prices and waiting list, unless a listing has registrations or a price is on an invoice.
+
 ## 0.4.7
 
 - Billing: revenue by offer, event and fees for a year (`reports/product_revenues`).
