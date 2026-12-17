@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.10
+
+- README: claude.ai and Claude Desktop add keinaufwand from Claude's connector directory.
+
 ## 0.4.9
 
 - The portable `plugin.json` keeps only what every client reads: the ChatGPT directory listing is no longer part of the package.

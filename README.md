@@ -61,7 +61,7 @@ Choose `keinaufwand` in `/mcp` and log in. To try a local checkout, use `/plugin
 
 ## Claude Desktop and claude.ai
 
-1. **Settings → Connectors → Add custom connector**, name it `keinaufwand`, URL `https://keinaufwand.com/mcp`, then **Connect** and log in.
+1. Add keinaufwand from [Claude's connector directory](https://claude.ai/directory/keinaufwand) and log in.
 2. Skills: zip each folder in `plugins/keinaufwand/skills/` (for example `cd plugins/keinaufwand/skills && zip -r keinaufwand-bookings.zip keinaufwand-bookings`) and upload it under **Settings → Capabilities → Skills**. Upload `keinaufwand` (the ground rules) too.
 
 ## ChatGPT
