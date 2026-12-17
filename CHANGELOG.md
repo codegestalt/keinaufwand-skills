@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.9
+
+- The portable `plugin.json` keeps only what every client reads: the ChatGPT directory listing is no longer part of the package.
+
 ## 0.4.8
 
 - Events: delete an event (`event_details`) with its listings, prices and waiting list, unless a listing has registrations or a price is on an invoice.
