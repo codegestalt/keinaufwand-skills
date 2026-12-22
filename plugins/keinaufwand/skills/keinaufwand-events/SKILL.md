@@ -18,7 +18,7 @@ An event (`event_details`) is the description; each run of it is an event listin
 
 ## Questions in the registration form
 
-`form_fields` on `event_details` decides what the form asks besides the personal details: `default` (the account's questions, in `settings`), `custom` (the event's own) or `none`. Set the event's own with `"form_fields": "custom"` and `custom_form_inputs_attributes`, always the whole list in order: read the event first and send the `id` of every question to keep, since one left out is removed.
+`form_fields` on `event_details` decides what the form asks besides the personal details: `default` (the account's questions, in `settings`), `custom` (the event's own) or `none`. Set the event's own with `"form_fields": "custom"` and `custom_form_inputs_attributes`, always the whole list in order: read the event first and send the `id` of every question to keep, since one left out is removed. A question's `input_type` is `text`, `textarea` or `radio` (at least two `options`, always required).
 
 ## Cover image
 
