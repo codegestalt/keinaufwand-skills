@@ -1,6 +1,6 @@
 ---
 name: keinaufwand-events
-description: Create keinaufwand event listings (workshops, camps, seminars, courses with dates), register customers for them (Anmeldung) and run an event's waiting list (Warteliste). Use when the user wants to add or change an event or its dates and price, open or close registration, cancel or delete an event, list who is registered, register a customer, decline a registration, or turn on or notify an event's waiting list.
+description: Create keinaufwand event listings (workshops, camps, seminars, courses with dates), register customers for them (Anmeldung) and run an event's waiting list (Warteliste). Use when the user wants to add or change an event or its dates and price, open or close registration, change what the registration form asks, cancel or delete an event, list who is registered, register a customer, decline a registration, or turn on or notify an event's waiting list.
 ---
 
 # Events and registrations
@@ -15,6 +15,14 @@ An event (`event_details`) is the description; each run of it is an event listin
 2. `api_create events` with `event_detail_id`, `title`, `event_parts_attributes` (one per day or part), `price` (`{ "cents": 12000, "currency": "CHF" }`, or `price_id` from the event's prices, or `null` for free), `open_for_enrollment`, `enrollment_deadline_at`, `address_attributes`.
 3. Change parts with `api_update events/<id>`: keep a part by sending its `id`, remove one with `"_destroy": true`.
 4. Cancel with `"canceled": true`. That sends nothing, so ask whether registered customers should be told. Delete (`api_delete`) only listings without registrations.
+
+## Questions in the registration form
+
+The form always asks for the personal details. `form_fields` on `event_details` decides what else it asks: `default` (the account's questions, `custom_form_inputs` in `settings`), `custom` (the event's own) or `none`.
+
+`api_update event_details/<id>` with `"form_fields": "custom"` and `custom_form_inputs_attributes`: the whole list in order, each `{ "label", "input_type", "required", "options" }`. `input_type` is `text`, `textarea` or `radio` (at least two `options`, always required). Read the event first and send the `id` of every question to keep: one left out is removed, or hidden if it has answers.
+
+A listing's `enrollment_form_url` is the address of its form, to link from a website; it takes registrations only while `open_for_enrollment` is true and the deadline hasn't passed.
 
 ## Cover image
 

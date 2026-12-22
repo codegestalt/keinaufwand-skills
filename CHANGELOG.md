@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.11
+
+- Events: read and set what an event's registration form asks (`form_fields`, `custom_form_inputs_attributes`), and link the form (`enrollment_form_url`).
+
 ## 0.4.10
 
 - README: claude.ai and Claude Desktop add keinaufwand from Claude's connector directory.
