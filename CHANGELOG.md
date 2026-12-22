@@ -2,7 +2,7 @@
 
 ## 0.4.11
 
-- Events: read and set what an event's registration form asks (`form_fields`, `custom_form_inputs_attributes`), and link the form (`enrollment_form_url`).
+- Events: read and set what an event's registration form asks (`form_fields`, `custom_form_inputs_attributes`).
 
 ## 0.4.10
 

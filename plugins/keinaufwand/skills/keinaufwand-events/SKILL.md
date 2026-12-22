@@ -18,11 +18,7 @@ An event (`event_details`) is the description; each run of it is an event listin
 
 ## Questions in the registration form
 
-The form always asks for the personal details. `form_fields` on `event_details` decides what else it asks: `default` (the account's questions, `custom_form_inputs` in `settings`), `custom` (the event's own) or `none`.
-
-`api_update event_details/<id>` with `"form_fields": "custom"` and `custom_form_inputs_attributes`: the whole list in order, each `{ "label", "input_type", "required", "options" }`. `input_type` is `text`, `textarea` or `radio` (at least two `options`, always required). Read the event first and send the `id` of every question to keep: one left out is removed, or hidden if it has answers.
-
-A listing's `enrollment_form_url` is the address of its form, to link from a website; it takes registrations only while `open_for_enrollment` is true and the deadline hasn't passed.
+`form_fields` on `event_details` decides what the form asks besides the personal details: `default` (the account's questions, in `settings`), `custom` (the event's own) or `none`. Set the event's own with `"form_fields": "custom"` and `custom_form_inputs_attributes`, always the whole list in order: read the event first and send the `id` of every question to keep, since one left out is removed.
 
 ## Cover image
 
